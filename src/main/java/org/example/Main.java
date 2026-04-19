@@ -4,16 +4,18 @@ public class Hello {
     public static void main(String[] args) {
 
         if (args.length == 0) {
-            System.out.println("Hello World");
+            System.out.println("Hello, World!");
         } else {
-            System.out.print("Hello ");
-            for (int i = 0; i < args.length; i++) {
-                System.out.print(args[i]);
+            String output = "Hello, ";
 
-                if (i < args.length - 1) {
-                    System.out.print(", ");
-                }
+            for (String name : args) {
+                output += name + ", ";
             }
+
+            // remove trailing ", "
+            output = output.substring(0, output.length() - 2);
+
+            System.out.println(output);
         }
     }
 }
